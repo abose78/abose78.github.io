@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-07T21:42:35Z",
+  "sections": [
+    {
+      "slug": "ai-learn",
+      "path": "ai-learn",
+      "title": "AI-Learn Notes",
+      "description": "Practical notes on using Generative AI in day-to-day engineering and office work. Short, concrete habits rather than theory.",
+      "url": "./ai-learn/",
+      "order": 1,
+      "count": 2,
+      "items": [
+        {
+          "tag": "AI-Learn-2",
+          "title": "Separate Your Context From Your Instructions",
+          "summary": "Why pasting logs or email threads right next to your ask leads to messy answers, plus two real before-and-after examples and a 3-block template.",
+          "url": "./ai-learn/ai-learn-2/",
+          "external": false,
+          "date": "2026-12-07"
+        },
+        {
+          "tag": "AI-Learn-1 \u00b7 LinkedIn",
+          "title": "Start With a Simple Map: Google's Introduction to Generative AI",
+          "summary": "A short one-hour starting course that explains where LLMs, prompts, and responsible AI fit before you jump into frameworks.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530795563286597632/",
+          "external": true,
+          "date": "2026-11-20"
+        }
+      ],
+      "folders": []
+    }
+  ]
+}
