@@ -80,6 +80,9 @@ def main():
     (OUT / ".nojekyll").write_text("")
     import shutil
     shutil.copytree(Path(__file__).with_name("assets"), OUT / "assets", dirs_exist_ok=True)
+    ai_learn_dir = ROOT / "ai-learn"
+    if ai_learn_dir.exists():
+        shutil.copytree(ai_learn_dir, OUT / "ai-learn", dirs_exist_ok=True)
     index = skills_index.build(resume_docx.read(DOCX), Path(__file__).with_name("skills_taxonomy.json"))
     (OUT / "search-index.json").write_text(json.dumps(index, separators=(",", ":")))
     print(f"Built {OUT/'index.html'}: {len(jobs)} jobs, {len(skills)} skill rows, {len(edu)} education entries")
