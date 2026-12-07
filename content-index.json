@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:03:07Z",
+  "generated_at": "2026-12-07T22:04:12Z",
   "sections": [
     {
       "slug": "ai-learn",
@@ -19,7 +19,7 @@
           "date": "2026-12-07"
         },
         {
-          "tag": "AI-Learn-1 \u00b7 LinkedIn",
+          "tag": "AI/GenAI",
           "title": "Start With a Simple Map: Google's Introduction to Generative AI",
           "summary": "A short one-hour starting course that explains where LLMs, prompts, and responsible AI fit before you jump into frameworks.",
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530795563286597632/",
