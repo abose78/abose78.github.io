@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:53:54Z",
+  "generated_at": "2026-12-07T22:02:28Z",
   "sections": [
     {
       "slug": "ai-learn",
@@ -11,7 +11,7 @@
       "count": 2,
       "items": [
         {
-          "tag": "AI-Learn-2",
+          "tag": "AI/DevPrompts",
           "title": "Separate Your Context From Your Instructions",
           "summary": "Why pasting logs or email threads right next to your ask leads to messy answers, plus two real before-and-after examples and a 3-block template.",
           "url": "./ai-learn/ai-learn-2/",
