@@ -23,31 +23,20 @@ h1{font-family:Gambetta,Georgia,serif;font-weight:600;font-size:clamp(2.2rem,6vw
 .dl svg{width:18px;height:18px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:28px 0 0}
 .stat{background:var(--paper);padding:18px 16px}.stat b{display:block;font-family:Gambetta,Georgia,serif;font-size:1.9rem;color:var(--accent);line-height:1}.stat span{display:block;margin-top:6px;font-size:.85rem;color:var(--muted);line-height:1.35}
-section{margin-top:42px;scroll-margin-top:76px}
+section{margin-top:40px;scroll-margin-top:76px}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin:0 0 14px;font-weight:700}
 .sec-head h2{margin:0}
 .sec-meta{font-size:.84rem;color:var(--muted)}
-.portal-grid{display:grid;gap:16px}
-.folder-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.folder-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.folder-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.folder-icon{width:34px;height:34px;border-radius:9px;background:var(--soft);border:1px solid var(--line);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-.folder-icon svg{width:18px;height:18px}
-.folder-name{margin:0;font-family:Gambetta,Georgia,serif;font-size:1.3rem;font-weight:600;line-height:1.2}
-.folder-name a{color:var(--ink);text-decoration:none}.folder-name a:hover{color:var(--accent)}
-.folder-path{font:12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
-.folder-open{font-size:.86rem;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}.folder-open:hover{text-decoration:underline}
-.folder-desc{margin:10px 0 0;color:var(--muted);font-size:.94rem;max-width:68ch}
-.folder-items{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-.folder-item a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 14px;border-radius:10px;background:var(--bg);border:1px solid transparent;text-decoration:none;color:inherit;transition:border-color .15s,background .15s}
-.folder-item a:hover{border-color:var(--accent);background:#fff}
-.fi-main{display:flex;flex-direction:column;gap:2px}
-.fi-tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);font-weight:700}
-.fi-title{font-weight:600;color:var(--ink);font-size:.97rem}
-.fi-sum{font-size:.87rem;color:var(--muted)}
-.fi-arrow{color:var(--accent);font-size:.9rem;flex:0 0 auto}
-.subfolders{margin-top:14px;padding-left:16px;border-left:2px solid var(--line);display:grid;gap:12px}
+.section-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.section-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.section-link:hover{border-color:var(--accent);transform:translateY(-1px)}
+.section-left{display:flex;align-items:center;gap:10px;min-width:0}
+.folder-icon{width:32px;height:32px;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.folder-icon svg{width:17px;height:17px}
+.section-title{font-family:Gambetta,Georgia,serif;font-size:1.12rem;font-weight:600;line-height:1.25;color:var(--ink)}
+.section-count{font-family:Satoshi,system-ui,sans-serif;font-size:.92rem;font-weight:600;color:var(--accent);margin-left:4px}
+.section-arrow{color:var(--accent);font-size:.95rem;flex:0 0 auto}
 .summary{font-size:1.08rem;max-width:68ch;margin:0}
 .skills{display:grid;gap:10px;margin:0}.skill{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 dt{font-weight:700}dd{margin:0;color:var(--muted)}
@@ -77,24 +66,22 @@ time{color:var(--muted);font-size:.88rem;white-space:nowrap;font-variant-numeric
 <ul class="contact"><li>Frisco, TX</li><li><a href="tel:+14692313862">469-231-3862</a></li><li><a href="mailto:arindambose78@gmail.com">arindambose78@gmail.com</a></li><li><a href="https://www.linkedin.com/in/arindam-technology" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 <div class="actions"><button class="ss-top" type="button" data-ss-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search my skills</button><a class="dl" href="./Arindam_Bose_Resume.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download Word resume</a></div></div>
 <div class="stats" aria-label="Highlights"><div class="stat"><b>20</b><span>years in software &amp; DevOps</span></div><div class="stat"><b>50</b><span>teams on one CI/CD platform</span></div><div class="stat"><b>70%</b><span>faster tool onboarding</span></div><div class="stat"><b>50%</b><span>faster releases at AT&amp;T</span></div></div>
-<section id="content-portal" aria-label="Published content index">
+<section id="content-portal" aria-label="Published content sections">
   <div class="sec-head">
     <h2>Published Content</h2>
-    <span id="portal-meta" class="sec-meta">Index from content/</span>
+    <span id="portal-meta" class="sec-meta"></span>
   </div>
-  <div id="portal-grid" class="portal-grid">
-    <div class="folder-card">
-      <div class="folder-top">
-        <div class="folder-title-wrap">
+  <ul id="portal-grid" class="section-list">
+    <li>
+      <a class="section-link" href="./ai-learn/">
+        <span class="section-left">
           <span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-          <h3 class="folder-name"><a href="./ai-learn/">AI-Learn Notes</a></h3>
-          <span class="folder-path">content/ai-learn</span>
-        </div>
-        <a class="folder-open" href="./ai-learn/">Open folder &rarr;</a>
-      </div>
-      <p class="folder-desc">Practical notes on using Generative AI in day-to-day engineering and office work.</p>
-    </div>
-  </div>
+          <span class="section-title">AI-Learn Notes</span>
+        </span>
+        <span class="section-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </li>
+  </ul>
 </section>
 <section id="summary"><h2>Summary</h2><p class="summary">Senior DevOps and DevSecOps Engineer with 24  years of experience architecting enterprise platforms at Toyota Financial Services, AT&amp;T, Capital One, and Citi. Built a technology-agnostic CI/CD platform serving 90 teams, extended Cassandra&#x27;s core codebase for production-scale transaction data, and drove AI-assisted development with GitHub Copilot. Expert in cloud, Terraform, Kubernetes, and secure automation, with a Post Graduate certificate in AI Agents from UT Austin McCombs.</p></section>
 <section id="skills"><h2>Technical skills</h2><dl class="skills"><div class="skill"><dt>Java</dt><dd>Java 17/21, J2EE/Jakarta EE, Spring, Spring Boot, Hibernate, JAX-RS, JMS, JUnit, TestNG, Mockito, Maven, Gradle, multithreading and concurrency</dd></div><div class="skill"><dt>Python</dt><dd>Python 3, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Flask, FastAPI, Jupyter, LangChain, LangGraph, Sentence Transformers, Hugging Face, pytest</dd></div><div class="skill"><dt>Cloud &amp; DevOps</dt><dd>AWS (EMR), Terraform, Docker, Kubernetes, Ansible, Jenkins, Groovy, CI/CD</dd></div><div class="skill"><dt>Monitoring &amp; Data</dt><dd>ELK Stack, Kafka, Spark, Scala, Oracle, PL/SQL, MySQL, Cassandra</dd></div><div class="skill"><dt>AI/ML</dt><dd>Agentic AI, RAG, ChromaDB, FAISS, MCP, LlamaGuard, DeepEval, prompt engineering, GitHub Copilot</dd></div><div class="skill"><dt>Security</dt><dd>OAuth 2.0, RSA, compliance and risk mitigation</dd></div><div class="skill"><dt>Leadership</dt><dd>Team leadership, Agile/Scrum, project management, mentoring</dd></div></dl></section>
@@ -115,55 +102,32 @@ time{color:var(--muted);font-size:.88rem;white-space:nowrap;font-variant-numeric
 (function(){
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
   var folderSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
-  function renderFolder(sec){
-    var itemsHtml="";
-    if(sec.items&&sec.items.length){
-      itemsHtml='<ul class="folder-items">'+sec.items.map(function(it){
-        var ext=it.external?' target="_blank" rel="noopener"':"";
-        var arrow=it.external?"&#8599;":"&rarr;";
-        return '<li class="folder-item"><a href="'+esc(it.url)+'"'+ext+'>'+
-          '<span class="fi-main">'+
-          '<span class="fi-tag">'+esc(it.tag)+'</span>'+
-          '<span class="fi-title">'+esc(it.title)+'</span>'+
-          (it.summary?'<span class="fi-sum">'+esc(it.summary)+'</span>':"")+
-          '</span><span class="fi-arrow" aria-hidden="true">'+arrow+'</span></a></li>';
-      }).join("")+'</ul>';
-    }
-    var subHtml="";
-    if(sec.folders&&sec.folders.length){
-      subHtml='<div class="subfolders">'+sec.folders.map(renderFolder).join("")+'</div>';
-    }
-    var countLabel=sec.count===1?"1 item":sec.count+" items";
-    return '<div class="folder-card">'+
-      '<div class="folder-top">'+
-        '<div class="folder-title-wrap">'+
-          '<span class="folder-icon" aria-hidden="true">'+folderSvg+'</span>'+
-          '<h3 class="folder-name"><a href="'+esc(sec.url)+'">'+esc(sec.title)+'</a></h3>'+
-          '<span class="folder-path">content/'+esc(sec.path)+'</span>'+
-        '</div>'+
-        '<a class="folder-open" href="'+esc(sec.url)+'">Open folder ('+countLabel+') &rarr;</a>'+
-      '</div>'+
-      (sec.description?'<p class="folder-desc">'+esc(sec.description)+'</p>':"")+
-      itemsHtml+subHtml+
-    '</div>';
-  }
   fetch("./content-index.json",{cache:"no-cache"}).then(function(r){
     if(!r.ok)throw new Error("missing");
     return r.json();
   }).then(function(data){
     var sections=data.sections||[];
-    var grid=document.getElementById("portal-grid");
+    var list=document.getElementById("portal-grid");
     var meta=document.getElementById("portal-meta");
     var badge=document.getElementById("portal-count");
     if(!sections.length){
-      grid.innerHTML='<div class="folder-card"><p class="folder-desc" style="margin:0">No published content yet.</p></div>';
+      list.innerHTML="";
+      meta.textContent="No published sections yet";
       return;
     }
     var total=sections.reduce(function(acc,s){return acc+(s.count||0);},0);
-    meta.textContent=sections.length+(sections.length===1?" folder":" folders")+" · "+total+(total===1?" article":" articles");
+    meta.textContent=sections.length+(sections.length===1?" section":" sections")+" · "+total+(total===1?" item":" items");
     badge.textContent=String(total);
     badge.hidden=false;
-    grid.innerHTML=sections.map(renderFolder).join("");
+    list.innerHTML=sections.map(function(sec){
+      return '<li><a class="section-link" href="'+esc(sec.url)+'">'+
+        '<span class="section-left">'+
+          '<span class="folder-icon" aria-hidden="true">'+folderSvg+'</span>'+
+          '<span class="section-title">'+esc(sec.title)+'<span class="section-count">('+esc(sec.count)+')</span></span>'+
+        '</span>'+
+        '<span class="section-arrow" aria-hidden="true">&rarr;</span>'+
+      '</a></li>';
+    }).join("");
   }).catch(function(){});
 })();
 </script>
