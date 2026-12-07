@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:43:14Z",
+  "generated_at": "2026-12-07T22:59:46Z",
   "sections": [
     {
       "slug": "ai-learn",
@@ -12,8 +12,8 @@
       "items": [
         {
           "tag": "AI/DevPrompts",
-          "title": "Separate Your Context From Your Instructions",
-          "summary": "Why pasting logs or email threads right next to your ask leads to messy answers, plus two real before-and-after examples and a 3-block template.",
+          "title": "Separate Context From Instructions When Troubleshooting With Logs",
+          "summary": "Why pasting CI/CD logs or stack traces right next to your question leads to generic guesses, plus two real before-and-after debugging scenarios and a 3-block template.",
           "url": "./ai-learn/ai-2/",
           "external": false,
           "date": "2026-12-07"

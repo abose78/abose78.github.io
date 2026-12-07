@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI/DevPrompts: Separate Your Context From Your Instructions | Arindam Bose</title>
-<meta name="description" content="Why pasting logs or email threads right next to your ask leads to messy answers, plus two real before-and-after examples and a 3-block template.">
+<title>AI/DevPrompts: Separate Context From Instructions When Troubleshooting With Logs | Arindam Bose</title>
+<meta name="description" content="Why pasting CI/CD logs or stack traces right next to your question leads to generic guesses, plus two real before-and-after debugging scenarios and a 3-block template.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=gambetta@500,600&display=swap" rel="stylesheet">
 <style>
@@ -47,84 +47,111 @@ footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration
 
   <header class="hero">
     <span class="tag">AI/DevPrompts</span>
-    <h1>Separate Your Context From Your Instructions</h1>
-    <p class="meta">By Arindam Bose · Practical everyday AI habit</p>
+    <h1>Separate Context From Instructions When Troubleshooting With Logs</h1>
+    <p class="meta">By Arindam Bose · Everyday prompt engineering habit for development and DevOps</p>
   </header>
 
   <article>
-<p>In <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530795563286597632/">AI-Learn-1</a>, I shared Google&rsquo;s free intro course because it gives you a basic map of how Gen AI pieces fit together. Once you have that map, you start using chat tools for real work right away, and that&rsquo;s usually when the frustration kicks in.</p>
-<p>You paste a long build log, a messy email thread, or half a page of meeting notes, type one line asking for help, and get back an answer that misses the point. Most of the time, the problem has nothing to do with picking the right model. It happens because the background material and your actual request are sitting in one blended pile of text.</p>
-<p>If the pasted thread has side questions, old comments, or someone else&rsquo;s opinions in it, the model has to guess what you want it to act on and what it should just treat as background. Splitting those two things apart fixes a surprising amount of that noise.</p>
+<p>When a build breaks or a service starts throwing errors, most of us do the same thing. We copy 50 lines of CI/CD logs, a stack trace, or container output into a chat window and type &ldquo;why is this failing?&rdquo; right above or below it.</p>
+<p>Then the model spends half its reply chasing a deprecation warning from three steps earlier, an earlier retry, or an unrelated line in a commit message. Most of the time, the model isn&rsquo;t the problem. The problem is that raw log output and your actual ask are sitting in one blended block of text, so the model has to guess what is background noise and what you want it to focus on.</p>
+<p>Separating your context from your instructions takes maybe 15 seconds, and it cuts down a lot of those generic guesses.</p>
 <h2>All Three Major Guides Recommend the Same Fix</h2>
 <p>This isn&rsquo;t a personal hack. OpenAI, Anthropic, and Google all call out the exact same habit in their official prompting guides:</p>
 <ul>
-<li><strong>OpenAI</strong> advises breaking everyday work prompts into labeled headings like <code># Context</code>, <code># Instructions</code>, and <code># Additional info / Constraints</code> in its <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide">ChatGPT Enterprise Prompting Guide</a>, and separating instructions from raw data with clear markers like <code>###</code> in its <a href="https://help.openai.com/en/articles/6654000-dall-e-best-practices">Prompt Engineering Best Practices</a>.</li>
+<li><strong>OpenAI</strong> advises breaking everyday prompts into labeled headings like <code># Context</code>, <code># Instructions</code>, and <code># Additional info / Constraints</code> in its <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide">ChatGPT Enterprise Prompting Guide</a>, and separating instructions from raw data with clear markers like <code>###</code> in its <a href="https://help.openai.com/en/articles/6654000-dall-e-best-practices">Prompt Engineering Best Practices</a>.</li>
 <li><strong>Anthropic</strong> recommends wrapping different parts of a prompt in XML tags like <code>&lt;context&gt;</code>, <code>&lt;instructions&gt;</code>, and <code>&lt;input&gt;</code> so mixed inputs stay unambiguous (<a href="https://docs.claude.com/en/prompt-library">Claude Prompting Best Practices</a>).</li>
 <li><strong>Google</strong> suggests picking one consistent delimiter style (either Markdown headings or XML tags) and sticking with it inside the prompt (<a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini API Prompt Design Strategies</a>).</li>
 </ul>
-<h2>Example 1: A Failed Pipeline Right Before a Release</h2>
-<p>Say a CI/CD build fails during a release window and you need a quick Slack update for the team without guessing at root causes.</p>
-<h3>Before (everything pasted together)</h3>
-<pre><code class="language-text">Look at this build log, tell me what broke, and write a quick Slack update for my team.
+<h2>Scenario 1: Failed CI/CD Release Pipeline Log</h2>
+<p>Say a release build fails right before a deployment window. The log has a deprecation warning, a retry, and a commit note from a developer asking an unrelated question.</p>
+<h3>Before (raw log and question mixed together)</h3>
+<pre><code class="language-text">Why is this pipeline failing and what should I post in the release channel?
+[WARN] Step 2/7: Node 18 is deprecated in this runner image, upgrade to Node 20 soon
+[INFO] Step 3/7: Built image payments-api:v2.14.3 (exit 0)
 [ERROR] Step 4/7: docker push registry.internal/payments-api:v2.14.3
 denied: requested access to the resource is denied
 Retrying in 5s... attempt 2 failed
-Commit note from dev: &quot;Bumped base image to alpine 3.20, also check if we need more staging memory?&quot;
+Commit message: &quot;Updated alpine base image to 3.20, also check if staging needs higher memory?&quot;
 Pipeline exited with code 1 after 3m 42s.
 </code></pre>
-<p>When I&rsquo;ve run prompts like that, the model often grabs the side question in the commit note and spends half the reply talking about staging memory limits. The actual blocker was a registry permission failure on <code>docker push</code>.</p>
+<p>When I&rsquo;ve run prompts like that, the model often splits its reply across upgrading Node 18, tuning staging memory, and generic Docker tips. None of that unblocks the release. The actual failure was a registry permission error on <code>docker push</code>.</p>
 <h3>After (separated with Markdown headings)</h3>
 <pre><code class="language-text"># Context
-Build log from our payments-api release pipeline:
+CI/CD release pipeline log for payments-api (GitHub Actions runner pushing to internal registry):
+[WARN] Step 2/7: Node 18 is deprecated in this runner image, upgrade to Node 20 soon
+[INFO] Step 3/7: Built image payments-api:v2.14.3 (exit 0)
 [ERROR] Step 4/7: docker push registry.internal/payments-api:v2.14.3
 denied: requested access to the resource is denied
 Retrying in 5s... attempt 2 failed
-Commit note from dev: &quot;Bumped base image to alpine 3.20, also check if we need more staging memory?&quot;
+Commit message: &quot;Updated alpine base image to 3.20, also check if staging needs higher memory?&quot;
 Pipeline exited with code 1 after 3m 42s.
 
 # Instructions
-1. Name the exact step and error that stopped the build.
-2. Draft a short Slack update for the release channel with the blocker and the first thing we should check.
+1. Identify the exact step and error that failed the pipeline.
+2. Give the first two concrete checks I should run (for example, token scope or registry login step).
+3. Draft a 3-sentence Slack update for the release channel.
 
 # Constraints
-- Keep the Slack message under 4 sentences.
-- Ignore unrelated questions inside the commit note.
-- Do not guess causes that aren't in the log.
+- Ignore deprecation warnings and unrelated questions in the commit message.
+- Do not suggest generic fixes that are not backed by the log.
 </code></pre>
-<p>Now the model stays on the registry auth error, skips the staging memory comment, and gives you a tight update you can send as-is.</p>
-<h2>Example 2: Pulling Action Items Out of a Messy Email Thread</h2>
-<p>The same habit works for regular office threads when three people reply with half-decisions and side questions.</p>
-<h3>Using XML tags when the pasted text already has messy formatting</h3>
-<pre><code class="language-xml">&lt;context&gt;
-Sarah: We still need security sign-off on the vendor questionnaire. Can Alex check if the SOC 2 report is current?
-Alex: I saw the 2025 report in SharePoint, not sure if they sent the 2026 one yet. Are we still holding the 18th for launch?
-Priya: Launch stays on the 18th if security signs off by Wednesday. Alex, please email the vendor today for the 2026 SOC 2. Sarah, send me the draft rollout checklist when you can.
-&lt;/context&gt;
+<p>Now the reply stays locked onto Step 4 (<code>docker push</code> registry authorization), gives you two targeted credential and permission checks, and returns a short Slack update without the Node 18 noise.</p>
+<h2>Scenario 2: Microservice Crash Logs in Kubernetes</h2>
+<p>When you are debugging application stack traces or container logs that already contain <code>#</code> comments, brackets, or multi-line traces, Markdown headings can blend right into the log output. XML tags keep the boundaries clean.</p>
+<h3>Before (stack trace pasted with a vague ask)</h3>
+<pre><code class="language-text">Our orders-service pod keeps restarting after today's config change, can you help debug?
+2026-12-07 14:02:11 WARN  o.s.b.a.jdbc.DataSourceAutoConfiguration - HikariPool-1 - idleTimeout is close to maxLifetime
+2026-12-07 14:02:18 INFO  c.a.orders.HealthCheck - /actuator/health returned 200
+2026-12-07 14:02:49 ERROR c.z.h.pool.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms.
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30001ms.
+  at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+2026-12-07 14:03:05 WARN  kubelet - Readiness probe failed: HTTP probe failed with statuscode: 503
+# Note from ops: pod memory usage stayed flat at 42% before restart
+</code></pre>
+<h3>After (separated with XML tags)</h3>
+<pre><code class="language-xml">&lt;environment&gt;
+Service: orders-service (Spring Boot + HikariCP on Kubernetes)
+Recent change: Updated DB connection pool config and increased concurrency on batch consumer.
+Ops note: Pod memory stayed flat at 42% before the restart.
+&lt;/environment&gt;
+
+&lt;logs&gt;
+2026-12-07 14:02:11 WARN  o.s.b.a.jdbc.DataSourceAutoConfiguration - HikariPool-1 - idleTimeout is close to maxLifetime
+2026-12-07 14:02:18 INFO  c.a.orders.HealthCheck - /actuator/health returned 200
+2026-12-07 14:02:49 ERROR c.z.h.pool.HikariPool - HikariPool-1 - Connection is not available, request timed out after 30001ms.
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30001ms.
+  at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+2026-12-07 14:03:05 WARN  kubelet - Readiness probe failed: HTTP probe failed with statuscode: 503
+&lt;/logs&gt;
 
 &lt;instructions&gt;
-Pull out the confirmed decisions and open action items from the thread above.
+Trace the sequence from the first failing error to the 503 readiness probe, and list the top two pool or database metrics I should check first.
 &lt;/instructions&gt;
 
 &lt;constraints&gt;
-- Use two short bullet lists: Decisions and Action Items (Owner, Task, Due Date).
-- If no due date is stated, write &quot;Not specified&quot;.
-- Skip any extra advice or summary paragraph.
+- Do not suggest OOM or memory limit fixes (memory stayed at 42%).
+- Treat the readiness probe 503 as a downstream symptom unless the log shows otherwise.
+- Keep the explanation concise and practical.
 &lt;/constraints&gt;
 </code></pre>
+<p>Instead of getting a generic Kubernetes restart checklist (check OOMKilled, check liveness probes, check DNS), the model focuses directly on HikariCP connection pool exhaustion triggering the downstream 503 readiness failure, tied back to the batch consumer concurrency change.</p>
 <h2>Markdown Headings vs. XML Tags</h2>
-<p>For quick day-to-day chats, Markdown headings (<code># Context</code>, <code># Instructions</code>, <code># Constraints</code>) are fast to type and easy to scan. If the text you&rsquo;re pasting already has Markdown headings, code blocks, or multiple docs in it, switch to XML tags like <code>&lt;context&gt;...&lt;/context&gt;</code> so your pasted text doesn&rsquo;t collide with your labels.</p>
-<h2>A 3-Block Template You Can Reuse</h2>
+<p>For quick day-to-day checks, Markdown headings (<code># Context</code>, <code># Instructions</code>, <code># Constraints</code>) are fast to type and easy to scan. If your logs, shell output, or YAML configs already have <code>#</code> comments or Markdown formatting inside them, switch to XML tags like <code>&lt;logs&gt;...&lt;/logs&gt;</code> so nothing collides.</p>
+<h2>Copy-Paste Debugging Template</h2>
 <pre><code class="language-text"># Context
-[Paste the email, error log, doc, or background]
+Service / environment: [app, runtime, recent change]
+Logs:
+[Paste the stack trace, pipeline output, or container log]
 
 # Instructions
-[State the exact output you want]
+Identify the exact failure point and list the first two concrete checks to run.
 
 # Constraints
-[Length, format, and anything the model should skip]
+- Ignore deprecation warnings and unrelated noise.
+- Do not guess outside what is in the log.
 </code></pre>
 <blockquote>
-<p>Takes about 15 seconds upfront and works the same way across ChatGPT, Claude, and Gemini. Try it on the next long thread or log you paste at work and see how much less editing you end up doing.</p>
+<p>Takes about 15 seconds upfront and works the same way across ChatGPT, Claude, and Gemini. Try it on the next failed build or stack trace you paste at work and see how much less time you spend sorting through generic guesses.</p>
 </blockquote>
 <h2>Official Guides Referenced</h2>
 <ul>
