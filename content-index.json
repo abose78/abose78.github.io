@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07T22:02:28Z",
+  "generated_at": "2026-12-07T22:03:07Z",
   "sections": [
     {
       "slug": "ai-learn",
       "path": "ai-learn",
-      "title": "AI-Learn Notes",
+      "title": "AI",
       "description": "Practical notes on using Generative AI in day-to-day engineering and office work. Short, concrete habits rather than theory.",
       "url": "./ai-learn/",
       "order": 1,
