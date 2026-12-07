@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-Learn-2: Separate Context From Instructions | Arindam Bose</title>
-<meta name="description" content="A simple prompting habit recommended by OpenAI, Anthropic, and Google, with real-life before-and-after examples for daily work.">
+<title>AI-Learn-2: Separate Your Context From Your Instructions | Arindam Bose</title>
+<meta name="description" content="Why pasting logs or email threads right next to your ask leads to messy answers, plus two real before-and-after examples and a 3-block template.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=gambetta@500,600&display=swap" rel="stylesheet">
 <style>
@@ -23,20 +23,14 @@ article{margin-top:28px}
 article h2{font-family:Gambetta,Georgia,serif;font-weight:600;font-size:1.45rem;margin:36px 0 12px;color:var(--ink);line-height:1.25}
 article h3{font-size:1rem;font-weight:700;margin:22px 0 8px;color:var(--accent)}
 article p{margin:0 0 16px;max-width:68ch}
-article ul{margin:0 0 18px;padding-left:1.25em;max-width:68ch}
+article ul,article ol{margin:0 0 18px;padding-left:1.25em;max-width:68ch}
 article li{margin:6px 0}
 article li::marker{color:var(--accent2)}
 article a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0 22px}
-.box-label{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
-.box-label.good{color:var(--accent)}
-pre{margin:0;padding:14px 16px;background:var(--codebg);border-radius:8px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+article blockquote{border-left:3px solid var(--accent2);padding:4px 0 4px 16px;margin:18px 0;color:var(--muted)}
+pre{margin:0 0 18px;padding:14px 16px;background:var(--codebg);border-radius:8px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--codebg);padding:2px 5px;border-radius:4px}
 pre code{background:none;padding:0}
-.note{border-left:3px solid var(--accent2);padding:4px 0 4px 16px;margin:18px 0;color:var(--muted)}
-.refs{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
-.refs h2{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);font-family:Satoshi,system-ui,sans-serif;margin:0 0 12px}
-.refs ul{padding-left:1.15em;margin:0;font-size:.94rem;color:var(--muted)}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
 </style>
@@ -48,53 +42,44 @@ footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration
       <a href="../../">&larr; Resume</a>
       <a href="../">All AI-Learn Notes</a>
     </div>
-    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530795563286597632/" target="_blank" rel="noopener">Read AI-Learn-1</a>
+    <a href="https://www.linkedin.com/in/arindam-bose/" target="_blank" rel="noopener">LinkedIn</a>
   </nav>
 
   <header class="hero">
     <span class="tag">AI-Learn-2</span>
     <h1>Separate Your Context From Your Instructions</h1>
-    <p class="meta">By Arindam Bose &middot; Practical everyday AI habit</p>
+    <p class="meta">By Arindam Bose · Practical everyday AI habit</p>
   </header>
 
   <article>
-    <p>In <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530795563286597632/" target="_blank" rel="noopener">AI-Learn-1</a>, I shared Google's free intro course because it gives you a basic map of how Gen AI pieces fit together. Once you have that map, you start using chat tools for real work right away, and that's usually when the frustration kicks in.</p>
-
-    <p>You paste a long build log, a messy email thread, or half a page of meeting notes, type one line asking for help, and get back an answer that misses the point. Most of the time, the problem has nothing to do with picking the right model. It happens because the background material and your actual request are sitting in one blended pile of text.</p>
-
-    <p>If the pasted thread has side questions, old comments, or someone else's opinions in it, the model has to guess what you want it to act on and what it should just treat as background. Splitting those two things apart fixes a surprising amount of that noise.</p>
-
-    <h2>All Three Major Guides Recommend the Same Fix</h2>
-    <p>This isn't a personal hack. OpenAI, Anthropic, and Google all call out the exact same habit in their official prompting guides:</p>
-    <ul>
-      <li><strong>OpenAI</strong> advises breaking everyday work prompts into labeled headings like <code># Context</code>, <code># Instructions</code>, and <code># Additional info / Constraints</code> in its <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide" target="_blank" rel="noopener">ChatGPT Enterprise Prompting Guide</a>, and separating instructions from raw data with clear markers like <code>###</code> in its <a href="https://help.openai.com/en/articles/6654000-dall-e-best-practices" target="_blank" rel="noopener">Prompt Engineering Best Practices</a>.</li>
-      <li><strong>Anthropic</strong> recommends wrapping different parts of a prompt in XML tags like <code>&lt;context&gt;</code>, <code>&lt;instructions&gt;</code>, and <code>&lt;input&gt;</code> so mixed inputs stay unambiguous (<a href="https://docs.claude.com/en/prompt-library" target="_blank" rel="noopener">Claude Prompting Best Practices</a>).</li>
-      <li><strong>Google</strong> suggests picking one consistent delimiter style (either Markdown headings or XML tags) and sticking with it inside the prompt (<a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">Gemini API Prompt Design Strategies</a>).</li>
-    </ul>
-
-    <h2>Example 1: A Failed Pipeline Right Before a Release</h2>
-    <p>Say a CI/CD build fails during a release window and you need a quick Slack update for the team without guessing at root causes.</p>
-
-    <div class="box">
-      <p class="box-label">Before (everything pasted together)</p>
-      <pre><code>Look at this build log, tell me what broke, and write a quick Slack update for my team.
+<p>In <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530795563286597632/">AI-Learn-1</a>, I shared Google&rsquo;s free intro course because it gives you a basic map of how Gen AI pieces fit together. Once you have that map, you start using chat tools for real work right away, and that&rsquo;s usually when the frustration kicks in.</p>
+<p>You paste a long build log, a messy email thread, or half a page of meeting notes, type one line asking for help, and get back an answer that misses the point. Most of the time, the problem has nothing to do with picking the right model. It happens because the background material and your actual request are sitting in one blended pile of text.</p>
+<p>If the pasted thread has side questions, old comments, or someone else&rsquo;s opinions in it, the model has to guess what you want it to act on and what it should just treat as background. Splitting those two things apart fixes a surprising amount of that noise.</p>
+<h2>All Three Major Guides Recommend the Same Fix</h2>
+<p>This isn&rsquo;t a personal hack. OpenAI, Anthropic, and Google all call out the exact same habit in their official prompting guides:</p>
+<ul>
+<li><strong>OpenAI</strong> advises breaking everyday work prompts into labeled headings like <code># Context</code>, <code># Instructions</code>, and <code># Additional info / Constraints</code> in its <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide">ChatGPT Enterprise Prompting Guide</a>, and separating instructions from raw data with clear markers like <code>###</code> in its <a href="https://help.openai.com/en/articles/6654000-dall-e-best-practices">Prompt Engineering Best Practices</a>.</li>
+<li><strong>Anthropic</strong> recommends wrapping different parts of a prompt in XML tags like <code>&lt;context&gt;</code>, <code>&lt;instructions&gt;</code>, and <code>&lt;input&gt;</code> so mixed inputs stay unambiguous (<a href="https://docs.claude.com/en/prompt-library">Claude Prompting Best Practices</a>).</li>
+<li><strong>Google</strong> suggests picking one consistent delimiter style (either Markdown headings or XML tags) and sticking with it inside the prompt (<a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini API Prompt Design Strategies</a>).</li>
+</ul>
+<h2>Example 1: A Failed Pipeline Right Before a Release</h2>
+<p>Say a CI/CD build fails during a release window and you need a quick Slack update for the team without guessing at root causes.</p>
+<h3>Before (everything pasted together)</h3>
+<pre><code class="language-text">Look at this build log, tell me what broke, and write a quick Slack update for my team.
 [ERROR] Step 4/7: docker push registry.internal/payments-api:v2.14.3
 denied: requested access to the resource is denied
 Retrying in 5s... attempt 2 failed
-Commit note from dev: "Bumped base image to alpine 3.20, also check if we need more staging memory?"
-Pipeline exited with code 1 after 3m 42s.</code></pre>
-    </div>
-
-    <p>When I've run prompts like that, the model often grabs the side question in the commit note and spends half the reply talking about staging memory limits. The actual blocker was a registry permission failure on <code>docker push</code>.</p>
-
-    <div class="box">
-      <p class="box-label good">After (separated with Markdown headings)</p>
-      <pre><code># Context
+Commit note from dev: &quot;Bumped base image to alpine 3.20, also check if we need more staging memory?&quot;
+Pipeline exited with code 1 after 3m 42s.
+</code></pre>
+<p>When I&rsquo;ve run prompts like that, the model often grabs the side question in the commit note and spends half the reply talking about staging memory limits. The actual blocker was a registry permission failure on <code>docker push</code>.</p>
+<h3>After (separated with Markdown headings)</h3>
+<pre><code class="language-text"># Context
 Build log from our payments-api release pipeline:
 [ERROR] Step 4/7: docker push registry.internal/payments-api:v2.14.3
 denied: requested access to the resource is denied
 Retrying in 5s... attempt 2 failed
-Commit note from dev: "Bumped base image to alpine 3.20, also check if we need more staging memory?"
+Commit note from dev: &quot;Bumped base image to alpine 3.20, also check if we need more staging memory?&quot;
 Pipeline exited with code 1 after 3m 42s.
 
 # Instructions
@@ -104,17 +89,13 @@ Pipeline exited with code 1 after 3m 42s.
 # Constraints
 - Keep the Slack message under 4 sentences.
 - Ignore unrelated questions inside the commit note.
-- Do not guess causes that aren't in the log.</code></pre>
-    </div>
-
-    <p>Now the model stays on the registry auth error, skips the staging memory comment, and gives you a tight update you can send as-is.</p>
-
-    <h2>Example 2: Pulling Action Items Out of a Messy Email Thread</h2>
-    <p>The same habit works for regular office threads when three people reply with half-decisions and side questions.</p>
-
-    <div class="box">
-      <p class="box-label good">Using XML tags when the pasted text already has messy formatting</p>
-      <pre><code>&lt;context&gt;
+- Do not guess causes that aren't in the log.
+</code></pre>
+<p>Now the model stays on the registry auth error, skips the staging memory comment, and gives you a tight update you can send as-is.</p>
+<h2>Example 2: Pulling Action Items Out of a Messy Email Thread</h2>
+<p>The same habit works for regular office threads when three people reply with half-decisions and side questions.</p>
+<h3>Using XML tags when the pasted text already has messy formatting</h3>
+<pre><code class="language-xml">&lt;context&gt;
 Sarah: We still need security sign-off on the vendor questionnaire. Can Alex check if the SOC 2 report is current?
 Alex: I saw the 2025 report in SharePoint, not sure if they sent the 2026 one yet. Are we still holding the 18th for launch?
 Priya: Launch stays on the 18th if security signs off by Wednesday. Alex, please email the vendor today for the 2026 SOC 2. Sarah, send me the draft rollout checklist when you can.
@@ -126,41 +107,36 @@ Pull out the confirmed decisions and open action items from the thread above.
 
 &lt;constraints&gt;
 - Use two short bullet lists: Decisions and Action Items (Owner, Task, Due Date).
-- If no due date is stated, write "Not specified".
+- If no due date is stated, write &quot;Not specified&quot;.
 - Skip any extra advice or summary paragraph.
-&lt;/constraints&gt;</code></pre>
-    </div>
-
-    <h2>Markdown Headings vs. XML Tags</h2>
-    <p>For quick day-to-day chats, Markdown headings (<code># Context</code>, <code># Instructions</code>, <code># Constraints</code>) are fast to type and easy to scan. If the text you're pasting already has Markdown headings, code blocks, or multiple docs in it, switch to XML tags like <code>&lt;context&gt;...&lt;/context&gt;</code> so your pasted text doesn't collide with your labels.</p>
-
-    <h2>A 3-Block Template You Can Reuse</h2>
-    <div class="box">
-      <pre><code># Context
+&lt;/constraints&gt;
+</code></pre>
+<h2>Markdown Headings vs. XML Tags</h2>
+<p>For quick day-to-day chats, Markdown headings (<code># Context</code>, <code># Instructions</code>, <code># Constraints</code>) are fast to type and easy to scan. If the text you&rsquo;re pasting already has Markdown headings, code blocks, or multiple docs in it, switch to XML tags like <code>&lt;context&gt;...&lt;/context&gt;</code> so your pasted text doesn&rsquo;t collide with your labels.</p>
+<h2>A 3-Block Template You Can Reuse</h2>
+<pre><code class="language-text"># Context
 [Paste the email, error log, doc, or background]
 
 # Instructions
 [State the exact output you want]
 
 # Constraints
-[Length, format, and anything the model should skip]</code></pre>
-    </div>
-
-    <p class="note">Takes about 15 seconds upfront and works the same way across ChatGPT, Claude, and Gemini. Try it on the next long thread or log you paste at work and see how much less editing you end up doing.</p>
-
-    <section class="refs" aria-label="References">
-      <h2>Official Guides Referenced</h2>
-      <ul>
-        <li>OpenAI: <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide" target="_blank" rel="noopener">ChatGPT Enterprise Prompting Guide</a> &amp; <a href="https://help.openai.com/en/articles/6654000-dall-e-best-practices" target="_blank" rel="noopener">Prompt Engineering Best Practices</a></li>
-        <li>Anthropic: <a href="https://docs.claude.com/en/prompt-library" target="_blank" rel="noopener">Prompting Best Practices for Claude</a></li>
-        <li>Google: <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">Gemini API Prompt Design Strategies</a></li>
-      </ul>
-    </section>
+[Length, format, and anything the model should skip]
+</code></pre>
+<blockquote>
+<p>Takes about 15 seconds upfront and works the same way across ChatGPT, Claude, and Gemini. Try it on the next long thread or log you paste at work and see how much less editing you end up doing.</p>
+</blockquote>
+<h2>Official Guides Referenced</h2>
+<ul>
+<li>OpenAI: <a href="https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide">ChatGPT Enterprise Prompting Guide</a> &amp; <a href="https://help.openai.com/en/articles/6654000-dall-e-best-practices">Prompt Engineering Best Practices</a></li>
+<li>Anthropic: <a href="https://docs.claude.com/en/prompt-library">Prompting Best Practices for Claude</a></li>
+<li>Google: <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Gemini API Prompt Design Strategies</a></li>
+</ul>
   </article>
 
   <footer>
     <span>&copy; 2026 Arindam Bose</span>
-    <a href="../../">Back to Resume</a>
+    <a href="../">All AI-Learn Notes</a>
   </footer>
 </main>
 </body>
